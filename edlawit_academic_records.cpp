@@ -370,6 +370,105 @@ void sortStudentsById() {
 
     cout << "Students sorted by student ID." << endl;
 }
+void searchStudentBinary() {
+    if (studentCount == 0) {
+        cout << "No students available to search." << endl;
+        return;
+    }
+
+    // Sort student IDs before binary search
+    sortStudentsById();
+
+    string id;
+    cout << "Enter student ID to search: ";
+    getline(cin, id);
+
+    int low = 0;
+    int high = studentCount - 1;
+
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+
+        if (students[mid].studentId == id) {
+            cout << "Student found!" << endl;
+            cout << "Student ID: " << students[mid].studentId << endl;
+            cout << "Full Name: " << students[mid].fullName << endl;
+            cout << "Department: " << students[mid].department << endl;
+            cout << "Year: " << students[mid].year << endl;
+            cout << "Group ID: " << students[mid].groupId << endl;
+            return;
+        }
+
+        if (students[mid].studentId < id)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+
+    cout << "Student not found." << endl;
+}
+
+void updateStudent() {
+    string id;
+
+    cout << "Enter student ID to update: ";
+    getline(cin, id);
+
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].studentId == id) {
+            cout << "Enter new full name: ";
+            getline(cin, students[i].fullName);
+
+            cout << "Enter new department: ";
+            getline(cin, students[i].department);
+
+            int newYear;
+            cout << "Enter new year: ";
+
+            if (!(cin >> newYear) || newYear <= 0) {
+                cout << "Invalid year. Update cancelled." << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                return;
+            }
+
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "Enter new group ID: ";
+            getline(cin, students[i].groupId);
+
+            students[i].year = newYear;
+
+            cout << "Student updated successfully!" << endl;
+            return;
+        }
+    }
+
+    cout << "Student not found." << endl;
+}
+
+void removeStudent() {
+    string id;
+
+    cout << "Enter student ID to remove: ";
+    getline(cin, id);
+
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].studentId == id) {
+            // Shift the remaining students left
+            for (int j = i; j < studentCount - 1; j++) {
+                students[j] = students[j + 1];
+            }
+
+            studentCount--;
+
+            cout << "Student removed successfully!" << endl;
+            return;
+        }
+    }
+
+    cout << "Student not found." << endl;
+}
 int main() {
     addCourse();
     addCourse();
