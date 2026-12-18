@@ -254,6 +254,81 @@ void removeCourse() {
 
     cout << "Course not found." << endl;
 }
+void addStudent() {
+    if (studentCount >= MAX_STUDENTS) {
+        cout << "Student storage is full." << endl;
+        return;
+    }
+
+    string id;
+    cout << "Enter student ID: ";
+    getline(cin, id);
+
+    if (id.empty()) {
+        cout << "Student ID cannot be empty." << endl;
+        return;
+    }
+
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].studentId == id) {
+            cout << "Student ID already exists." << endl;
+            return;
+        }
+    }
+
+    students[studentCount].studentId = id;
+
+    cout << "Enter full name: ";
+    getline(cin, students[studentCount].fullName);
+
+    cout << "Enter department: ";
+    getline(cin, students[studentCount].department);
+
+    cout << "Enter year: ";
+    if (!(cin >> students[studentCount].year)) {
+        cout << "Invalid year." << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    if (students[studentCount].year <= 0) {
+        cout << "Year must be greater than zero." << endl;
+        return;
+    }
+
+    cout << "Enter group ID: ";
+    getline(cin, students[studentCount].groupId);
+
+    studentCount++;
+    cout << "Student added successfully!" << endl;
+}
+
+void displayStudents() {
+    if (studentCount == 0) {
+        cout << "No students available." << endl;
+        return;
+    }
+
+    for (int i = 0; i < studentCount; i++) {
+        cout << "\nStudent ID: "
+             << students[i].studentId << endl;
+
+        cout << "Full Name: "
+             << students[i].fullName << endl;
+
+        cout << "Department: "
+             << students[i].department << endl;
+
+        cout << "Year: "
+             << students[i].year << endl;
+
+        cout << "Group ID: "
+             << students[i].groupId << endl;
+    }
+}
 int main() {
     addCourse();
     addCourse();
