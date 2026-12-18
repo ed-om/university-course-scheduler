@@ -188,7 +188,72 @@ void searchCourseBinary() {
     cout << "Course not found." << endl;
 }
 
-// Temporary main function for testing
+void updateCourse() {
+    string code;
+
+    cout << "Enter course code to update: ";
+    getline(cin, code);
+
+    for (int i = 0; i < courseCount; i++) {
+        if (courses[i].courseCode == code) {
+            cout << "Enter new course name: ";
+            getline(cin, courses[i].courseName);
+
+            int creditHours;
+            cout << "Enter new credit hours: ";
+
+            if (!(cin >> creditHours) || creditHours <= 0) {
+                cout << "Invalid credit hours. Update cancelled." << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                return;
+            }
+
+            int expectedStudents;
+            cout << "Enter new expected students: ";
+
+            if (!(cin >> expectedStudents) || expectedStudents < 0) {
+                cout << "Invalid number of students. Update cancelled." << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                return;
+            }
+
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            courses[i].creditHours = creditHours;
+            courses[i].expectedStudents = expectedStudents;
+
+            cout << "Course updated successfully!" << endl;
+            return;
+        }
+    }
+
+    cout << "Course not found." << endl;
+}
+
+void removeCourse() {
+    string code;
+
+    cout << "Enter course code to remove: ";
+    getline(cin, code);
+
+    for (int i = 0; i < courseCount; i++) {
+        if (courses[i].courseCode == code) {
+            // Shift remaining courses one position to the left
+            for (int j = i; j < courseCount - 1; j++) {
+                courses[j] = courses[j + 1];
+            }
+
+            courseCount--;
+
+            cout << "Course removed successfully!" << endl;
+            return;
+        }
+    }
+
+    cout << "Course not found." << endl;
+}
 int main() {
     addCourse();
     addCourse();
