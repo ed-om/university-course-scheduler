@@ -2,12 +2,14 @@
 #include <string>
 #include <limits>
 using namespace std;
+
 struct Course {
     string courseCode;
     string courseName;
     int creditHours;
     int expectedStudents;
 };
+
 struct Student {
     string studentId;
     string fullName;
@@ -15,12 +17,17 @@ struct Student {
     int year;
     string groupId;
 };
+
 const int MAX_COURSES = 100;
 const int MAX_STUDENTS = 500;
+
 Course courses[MAX_COURSES];
 Student students[MAX_STUDENTS];
+
 int courseCount = 0;
 int studentCount = 0;
+
+// Add a course
 void addCourse() {
     if (courseCount >= MAX_COURSES) {
         cout << "Course storage is full." << endl;
@@ -28,24 +35,42 @@ void addCourse() {
     }
 
     string code;
+
     cout << "Enter course code: ";
     getline(cin, code);
+
+    if (code.empty()) {
+        cout << "Course code cannot be empty." << endl;
+        return;
+    }
+
     for (int i = 0; i < courseCount; i++) {
         if (courses[i].courseCode == code) {
             cout << "Course code already exists." << endl;
             return;
         }
     }
+
     courses[courseCount].courseCode = code;
 
     cout << "Enter course name: ";
     getline(cin, courses[courseCount].courseName);
 
     cout << "Enter credit hours: ";
-    cin >> courses[courseCount].creditHours;
+    if (!(cin >> courses[courseCount].creditHours)) {
+        cout << "Invalid credit hours." << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
 
     cout << "Enter expected students: ";
-    cin >> courses[courseCount].expectedStudents;
+    if (!(cin >> courses[courseCount].expectedStudents)) {
+        cout << "Invalid number of students." << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
 
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
@@ -80,25 +105,31 @@ void displayCourses() {
              << courses[i].expectedStudents << endl;
     }
 }
+
+// Linear search for a course
 void searchCourseLinear() {
     string code;
+
     cout << "Enter course code to search: ";
     getline(cin, code);
 
     for (int i = 0; i < courseCount; i++) {
         if (courses[i].courseCode == code) {
-            cout << "Course found!\n";
+            cout << "Course found!" << endl;
             cout << "Code: " << courses[i].courseCode << endl;
             cout << "Name: " << courses[i].courseName << endl;
-            cout << "Credit hours: " << courses[i].creditHours << endl;
+            cout << "Credit hours: "
+                 << courses[i].creditHours << endl;
             cout << "Expected students: "
                  << courses[i].expectedStudents << endl;
             return;
         }
     }
 
-    cout << "Course not found.\n";
+    cout << "Course not found." << endl;
 }
+
+// Insertion sort by course code
 void sortCoursesByCode() {
     for (int i = 1; i < courseCount; i++) {
         Course key = courses[i];
@@ -113,22 +144,67 @@ void sortCoursesByCode() {
         courses[j + 1] = key;
     }
 
-    cout << "Courses sorted by course code.\n";
+    cout << "Courses sorted by course code." << endl;
 }
+
+// Binary search for a course
+void searchCourseBinary() {
+    if (courseCount == 0) {
+        cout << "No courses available to search." << endl;
+        return;
+    }
+
+    // Binary search requires sorted course codes
+    sortCoursesByCode();
+
+    string code;
+    cout << "Enter course code to search: ";
+    getline(cin, code);
+
+    int low = 0;
+    int high = courseCount - 1;
+
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+
+        if (courses[mid].courseCode == code) {
+            cout << "Course found!" << endl;
+            cout << "Code: " << courses[mid].courseCode << endl;
+            cout << "Name: " << courses[mid].courseName << endl;
+            cout << "Credit hours: "
+                 << courses[mid].creditHours << endl;
+            cout << "Expected students: "
+                 << courses[mid].expectedStudents << endl;
+            return;
+        }
+
+        if (courses[mid].courseCode < code) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    cout << "Course not found." << endl;
+}
+
+// Temporary main function for testing
 int main() {
     addCourse();
     addCourse();
 
-    cout << "\nAll courses:\n";
+    cout << "\nAll courses:" << endl;
     displayCourses();
 
-    cout << "\nLinear search:\n";
+    cout << "\nLinear search:" << endl;
     searchCourseLinear();
 
-    cout << "\nSorting courses:\n";
+    cout << "\nSorting courses:" << endl;
     sortCoursesByCode();
     displayCourses();
 
+    cout << "\nBinary search:" << endl;
+    searchCourseBinary();
+
     return 0;
 }
-    
