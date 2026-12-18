@@ -27,7 +27,7 @@ Student students[MAX_STUDENTS];
 int courseCount = 0;
 int studentCount = 0;
 
-// Add a course
+
 void addCourse() {
     if (courseCount >= MAX_COURSES) {
         cout << "Course storage is full." << endl;
@@ -83,8 +83,6 @@ void addCourse() {
     courseCount++;
     cout << "Course added successfully!" << endl;
 }
-
-// Display all courses
 void displayCourses() {
     if (courseCount == 0) {
         cout << "No courses available." << endl;
@@ -105,8 +103,6 @@ void displayCourses() {
              << courses[i].expectedStudents << endl;
     }
 }
-
-// Linear search for a course
 void searchCourseLinear() {
     string code;
 
@@ -128,8 +124,6 @@ void searchCourseLinear() {
 
     cout << "Course not found." << endl;
 }
-
-// Insertion sort by course code
 void sortCoursesByCode() {
     for (int i = 1; i < courseCount; i++) {
         Course key = courses[i];
@@ -146,15 +140,11 @@ void sortCoursesByCode() {
 
     cout << "Courses sorted by course code." << endl;
 }
-
-// Binary search for a course
 void searchCourseBinary() {
     if (courseCount == 0) {
         cout << "No courses available to search." << endl;
         return;
     }
-
-    // Binary search requires sorted course codes
     sortCoursesByCode();
 
     string code;
@@ -240,7 +230,6 @@ void removeCourse() {
 
     for (int i = 0; i < courseCount; i++) {
         if (courses[i].courseCode == code) {
-            // Shift remaining courses one position to the left
             for (int j = i; j < courseCount - 1; j++) {
                 courses[j] = courses[j + 1];
             }
@@ -349,8 +338,6 @@ void searchStudentLinear() {
 
     cout << "Student not found." << endl;
 }
-
-// Selection sort by student ID
 void sortStudentsById() {
     for (int i = 0; i < studentCount - 1; i++) {
         int minIndex = i;
@@ -375,8 +362,6 @@ void searchStudentBinary() {
         cout << "No students available to search." << endl;
         return;
     }
-
-    // Sort student IDs before binary search
     sortStudentsById();
 
     string id;
@@ -455,7 +440,6 @@ void removeStudent() {
 
     for (int i = 0; i < studentCount; i++) {
         if (students[i].studentId == id) {
-            // Shift the remaining students left
             for (int j = i; j < studentCount - 1; j++) {
                 students[j] = students[j + 1];
             }
