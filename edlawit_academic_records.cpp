@@ -80,10 +80,55 @@ void displayCourses() {
              << courses[i].expectedStudents << endl;
     }
 }
-int main() {
-    cout << "University Course and Student Management System" << endl;
-    addCourse();
-    addCourse();
-    displayCourses();
-    return 0;
+void searchCourseLinear() {
+    string code;
+    cout << "Enter course code to search: ";
+    getline(cin, code);
+
+    for (int i = 0; i < courseCount; i++) {
+        if (courses[i].courseCode == code) {
+            cout << "Course found!\n";
+            cout << "Code: " << courses[i].courseCode << endl;
+            cout << "Name: " << courses[i].courseName << endl;
+            cout << "Credit hours: " << courses[i].creditHours << endl;
+            cout << "Expected students: "
+                 << courses[i].expectedStudents << endl;
+            return;
+        }
     }
+
+    cout << "Course not found.\n";
+}
+void sortCoursesByCode() {
+    for (int i = 1; i < courseCount; i++) {
+        Course key = courses[i];
+        int j = i - 1;
+
+        while (j >= 0 &&
+               courses[j].courseCode > key.courseCode) {
+            courses[j + 1] = courses[j];
+            j--;
+        }
+
+        courses[j + 1] = key;
+    }
+
+    cout << "Courses sorted by course code.\n";
+}
+int main() {
+    addCourse();
+    addCourse();
+
+    cout << "\nAll courses:\n";
+    displayCourses();
+
+    cout << "\nLinear search:\n";
+    searchCourseLinear();
+
+    cout << "\nSorting courses:\n";
+    sortCoursesByCode();
+    displayCourses();
+
+    return 0;
+}
+    
