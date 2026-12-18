@@ -329,6 +329,47 @@ void displayStudents() {
              << students[i].groupId << endl;
     }
 }
+void searchStudentLinear() {
+    string id;
+
+    cout << "Enter student ID to search: ";
+    getline(cin, id);
+
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].studentId == id) {
+            cout << "Student found!" << endl;
+            cout << "Student ID: " << students[i].studentId << endl;
+            cout << "Full Name: " << students[i].fullName << endl;
+            cout << "Department: " << students[i].department << endl;
+            cout << "Year: " << students[i].year << endl;
+            cout << "Group ID: " << students[i].groupId << endl;
+            return;
+        }
+    }
+
+    cout << "Student not found." << endl;
+}
+
+// Selection sort by student ID
+void sortStudentsById() {
+    for (int i = 0; i < studentCount - 1; i++) {
+        int minIndex = i;
+
+        for (int j = i + 1; j < studentCount; j++) {
+            if (students[j].studentId < students[minIndex].studentId) {
+                minIndex = j;
+            }
+        }
+
+        if (minIndex != i) {
+            Student temp = students[i];
+            students[i] = students[minIndex];
+            students[minIndex] = temp;
+        }
+    }
+
+    cout << "Students sorted by student ID." << endl;
+}
 int main() {
     addCourse();
     addCourse();
